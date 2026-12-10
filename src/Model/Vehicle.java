@@ -1,9 +1,9 @@
-
+package Model;
 import java.awt.*;
 
 // CLASS DEFINITION:
-//Vehicle contains the actual car behaviour.
-public abstract class Vehicle implements Movable{
+//Model.Vehicle contains the actual car behaviour.
+public abstract class Vehicle implements Movable {
 //--------------------------------------------------------------------
 
     // FIELDS:
@@ -37,6 +37,10 @@ public abstract class Vehicle implements Movable{
     //GETTER METHODS:
     public int getNrDoors() {
         return nrDoors;
+    }
+
+    public Direction getDirection() {
+        return direction;
     }
 
     public double getEnginePower() {
@@ -129,47 +133,35 @@ public abstract class Vehicle implements Movable{
         }
     }
 //--------------------------------------------------------------------
-
     // ABSTRACT METHOD: Declare the method without implementing it.
 
     public abstract double speedFactor();
 
 //-------------------------------------------------------------------------------------
-    // TASK 4 STARTS:
-    // CHANGED: the speed can never go above enginePower.
-    // Math.min picks the SMALLER of the two numbers, so enginePower acts as a ceiling.
+    // METHODS FOR CAR SPEED
     protected void incrementSpeed(double amount) {
         currentSpeed = Math.min(getCurrentSpeed() + speedFactor() * amount,
                 getEnginePower());
     }
 
-    // CHANGED: the speed can never go below 0.
-    // Math.max picks the BIGGER of the two numbers, so 0 acts as a floor.
     protected void decrementSpeed(double amount) {
         currentSpeed = Math.max(getCurrentSpeed() - speedFactor() * amount, 0);
     }
 
-    // CHANGED: check the input first, then do the work.
     public void gas(double amount) {
         checkAmount(amount);
         incrementSpeed(amount);
     }
 
-    // CHANGED: same idea for brake.
     public void brake(double amount) {
         checkAmount(amount);
         decrementSpeed(amount);
     }
 
-    // NEW: private helper. Only Vehicle uses it, so outsiders never see it.
-    // Allowed means 0 <= amount <= 1. Anything else is rejected with an exception.
-    // Writing !(allowed) also catches NaN ("not a number"), which a plain
-    // "amount < 0 || amount > 1" check would let through.
     private void checkAmount(double amount) {
         if (!(amount >= 0 && amount <= 1)) {
             throw new IllegalArgumentException(
                     "amount must be in [0,1] but was " + amount);
         }
     }
-    // TASK 4 ENDS.
 }

@@ -1,3 +1,5 @@
+package Model;
+
 import java.awt.*;
 
 public class Volvo240 extends Vehicle {
@@ -7,7 +9,7 @@ public class Volvo240 extends Vehicle {
 
     // CONSTRUCTOR:
     public Volvo240() {
-        super(4, 100, Color.BLACK, "Volvo240");
+        super(4, 100, Color.BLACK, "Model.Volvo240");
     }
 
 
